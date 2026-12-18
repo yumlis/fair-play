@@ -21,10 +21,10 @@
 
 ## 1. How the 🔮 Mystery Seal (`Commit-Reveal SHA-256`) Guarantees Fair Rolls
 
-Every Forest Chest (`1–8` egg slots & `1–20` Tree Tiers), Yumli Egg Hatch (`5` Honey Baskets & starting talents), Natural Gift / Talent Reforge, and Wheel spin in **Yumlis** is protected by the cryptographic **Mystery Seal**:
+Every Forest Chest (`1–8` egg slots & `1–20` Tree Tiers, from `Tiers 17–20` Upper Canopy down to `Tiers 1–8` Tree Foundation), Wardrobe Cozy & Master 3D Spoon Chest (`8` archetypes & `Float` polish), Yumli Egg Hatch (`5` Honey Baskets & starting talents), Natural Gift / Talent Reforge, and Wheel spin in **Yumlis** is protected by the cryptographic **Mystery Seal**:
 
 1. **Sealed Before You Roll:** the Kitchen locks a secret `serverSeed` behind its one-way `SHA-256(serverSeed)` fingerprint (`commitHash`). Because `SHA-256` cannot be reversed or altered, nobody can peek at or modify your outcome after you tap.
-2. **Zero Modulo Bias Stream:** your action combines `serverSeed` and `requestSeed` into deterministic steps `SHA-256("${serverSeed}:${requestSeed}:${counter}")` using **unbiased 32-bit rejection sampling** (`0%` modulo skew).
+2. **Zero Modulo Bias Stream:** your action combines `serverSeed` and `requestSeed` (or `${requestSeed}:${slotHash}` on Forest Chest receipts) into deterministic steps `SHA-256("${serverSeed}:${requestSeed}:${counter}")` using **unbiased 32-bit rejection sampling** (`0%` modulo skew).
 3. **Verify Any Roll Yourself (`EN` / `RU` / `فارسی`):**
    - 🌐 **Interactive Web Verifier:** [**`https://yumlis.github.io/fair-play/`**](https://yumlis.github.io/fair-play/) (100% client-side Web Crypto API, zero data sent to any server).
    - 💻 **Command-Line Verifier (Node.js 18+, zero dependencies):**
@@ -32,9 +32,9 @@ Every Forest Chest (`1–8` egg slots & `1–20` Tree Tiers), Yumli Egg Hatch (`
      node verify-mystery-seal.mjs "yumlis-demo-server-seed-001" "nest-chest-roll-42"
      ```
 
-> **🇷🇺 На русском:** Каждое открытие Лесного Ларца, вылупление Ямлика и вращение колеса защищено криптографической **🔮 Печатью Тайны (`SHA-256`)** без математических перекосов (`0% modulo bias`). Проверить любой раскрытый сид можно прямо в браузере на [**`yumlis.github.io/fair-play`**](https://yumlis.github.io/fair-play/) или командой `node verify-mystery-seal.mjs`.
+> **🇷🇺 На русском:** Каждое открытие Лесного Ларца, сундучка 3D-Ложек в Гардеробе, вылупление Ямлика и вращение колеса защищено криптографической **🔮 Печатью Тайны (`SHA-256`)** без математических перекосов (`0% modulo bias`). Проверить любой раскрытый сид можно прямо в браузере на [**`yumlis.github.io/fair-play`**](https://yumlis.github.io/fair-play/) или командой `node verify-mystery-seal.mjs`.
 >
-> **🇮🇷 به فارسی:** تمام قرعه‌کشی‌های صندوقچه‌های جنگلی، تولد یاملی‌ها و گردونه‌ها زیر **🔮 مُهر راز (`SHA-256`)** با نمونه‌گیری کاملاً بدون سوگیری انجام می‌شود و هر بازیکن می‌تواند نتیجه را مستقیم در مرورگر ([**`yumlis.github.io/fair-play`**](https://yumlis.github.io/fair-play/)) یا با اسکریپت `verify-mystery-seal.mjs` راستی‌آزمایی کند.
+> **🇮🇷 به فارسی:** تمام قرعه‌کشی‌های صندوقچه‌های جنگلی، صندوقچه‌های قاشق‌های سه‌بعدی کمد، تولد یاملی‌ها و گردونه‌ها زیر **🔮 مُهر راز (`SHA-256`)** با نمونه‌گیری کاملاً بدون سوگیری انجام می‌شود و هر بازیکن می‌تواند نتیجه را مستقیم در مرورگر ([**`yumlis.github.io/fair-play`**](https://yumlis.github.io/fair-play/)) یا با اسکریپت `verify-mystery-seal.mjs` راستی‌آزمایی کند.
 
 ---
 
