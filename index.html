@@ -16,55 +16,80 @@
       --border: rgba(30, 41, 59, 0.12);
       --accent: #EA580C;
       --gold: #D97706;
-      --ok: #15803D;
-      --bad: #DC2626;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #090D16;
         --card: #131824;
         --ink: #F8FAFC;
-        --muted: rgba(248, 250, 252, 0.62);
+        --muted: rgba(248, 250, 252, 0.65);
         --border: rgba(255, 255, 255, 0.11);
         --accent: #FF934F;
         --gold: #F59E0B;
-        --ok: #4ADE80;
-        --bad: #F87171;
       }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
-      padding: 32px 16px 64px;
+      padding: 28px 16px 64px;
     }
-    .wrap { max-width: 720px; margin: 0 auto; }
-    .header { text-align: center; margin-bottom: 28px; }
+    .wrap { max-width: 740px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: center; gap: 8px; margin-bottom: 22px; }
+    .lang-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #F59E0B, #EA580C);
+      color: #fff;
+      border-color: transparent;
+    }
+    .header { text-align: center; margin-bottom: 26px; }
+    .logo-wrap { margin-bottom: 14px; }
+    .logo-wrap img { height: 52px; width: auto; }
     .badge {
       display: inline-block;
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0.05em;
       background: rgba(245, 158, 11, 0.15);
       color: var(--gold);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    h1 { margin: 6px 0 8px; font-size: clamp(1.5rem, 4vw, 2.1rem); }
-    .sub { color: var(--muted); margin: 0; font-size: 0.96rem; }
+    h1 { margin: 4px 0 8px; font-size: clamp(1.45rem, 4vw, 2.05rem); }
+    .sub { color: var(--muted); margin: 0 auto; max-width: 560px; font-size: 0.95rem; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 24px;
       margin-bottom: 20px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.07);
     }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .preset-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-chip:hover { border-color: var(--gold); }
     label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 6px; }
     input {
       width: 100%;
@@ -76,8 +101,10 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.88rem;
       margin-bottom: 16px;
+      direction: ltr;
+      text-align: left;
     }
-    button {
+    .cta {
       width: 100%;
       padding: 13px 18px;
       border: 0;
@@ -85,10 +112,10 @@
       background: linear-gradient(135deg, #F59E0B, #EA580C);
       color: #fff;
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       cursor: pointer;
     }
-    button:hover { opacity: 0.94; }
+    .cta:hover { opacity: 0.94; }
     pre {
       margin: 16px 0 0;
       padding: 16px;
@@ -98,50 +125,107 @@
       overflow-x: auto;
       font-size: 0.84rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      direction: ltr;
+      text-align: left;
     }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
     .links a {
       color: var(--accent);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.9rem;
-      padding: 6px 12px;
+      font-size: 0.88rem;
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
+      background: var(--card);
     }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <div class="topbar">
+      <button class="lang-btn active" data-lang="en" type="button">🇬🇧 English</button>
+      <button class="lang-btn" data-lang="ru" type="button">🇷🇺 Русский</button>
+      <button class="lang-btn" data-lang="fa" type="button">🇮🇷 فارسی</button>
+    </div>
+
     <div class="header">
-      <div class="badge">🔮 Mystery Seal · Provably Fair SHA-256</div>
-      <h1>Yumlis Fair-Play Roll Verifier</h1>
-      <p class="sub">Verify any Forest Chest, Egg Hatch, or Wheel roll right in your browser (100% client-side Web Crypto API).</p>
+      <div class="logo-wrap">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.png" />
+          <img src="./assets/logo-light.png" alt="Yumlis" />
+        </picture>
+      </div>
+      <div class="badge" id="tBadge">🔮 Mystery Seal · Provably Fair SHA-256</div>
+      <h1 id="tTitle">Yumlis Fair-Play Roll Verifier</h1>
+      <p class="sub" id="tSub">Verify any Forest Chest, Egg Hatch, or Wheel roll right in your browser (100% client-side Web Crypto API).</p>
     </div>
 
     <div class="card">
-      <label for="serverSeed">Revealed Server Seed</label>
-      <input id="serverSeed" value="yumlis-demo-server-seed-001" placeholder="Paste revealed serverSeed..." />
+      <div class="presets">
+        <button class="preset-chip" type="button" data-s="forest-chest-seed-7719" data-r="chest-open-req-1042">🌰 Forest Chest</button>
+        <button class="preset-chip" type="button" data-s="incubator-hatch-seed-9921" data-r="egg-basket-3-req-88">🥚 Egg Hatch</button>
+        <button class="preset-chip" type="button" data-s="chefs-wheel-seed-3310" data-r="wheel-spin-req-501">🎡 Chef's Wheel</button>
+      </div>
 
-      <label for="requestSeed">Your Action / Request Seed</label>
-      <input id="requestSeed" value="nest-chest-roll-42" placeholder="Paste requestSeed..." />
+      <label for="serverSeed" id="lServer">Revealed Server Seed</label>
+      <input id="serverSeed" value="forest-chest-seed-7719" />
 
-      <label for="expectedHash">Pre-Committed SHA-256 Seal Hash (Optional)</label>
-      <input id="expectedHash" placeholder="Optional: paste pre-roll SHA-256 commitHash to compare..." />
+      <label for="requestSeed" id="lReq">Your Action / Request Seed</label>
+      <input id="requestSeed" value="chest-open-req-1042" />
 
-      <button id="verifyBtn" type="button">🔮 Verify Mystery Seal</button>
-      <pre id="output">Tap "Verify Mystery Seal" to compute SHA-256 commitment and unbiased stream values.</pre>
+      <label for="expectedHash" id="lHash">Pre-Committed SHA-256 Seal Hash (Optional)</label>
+      <input id="expectedHash" placeholder="Optional: paste pre-roll SHA-256 commitHash..." />
+
+      <button id="verifyBtn" class="cta" type="button">🔮 Verify Mystery Seal</button>
+      <pre id="output"></pre>
     </div>
 
     <div class="links">
       <a href="https://yumlis.com" target="_blank" rel="noopener">🌍 yumlis.com</a>
       <a href="https://app.yumlis.com" target="_blank" rel="noopener">🎮 app.yumlis.com</a>
-      <a href="https://github.com/yumlis/docs" target="_blank" rel="noopener">📘 Player Guide (EN / RU / FA)</a>
-      <a href="https://t.me/yumlieq" target="_blank" rel="noopener">💬 Official Hub (@yumlieq)</a>
+      <a href="https://github.com/yumlis/docs" target="_blank" rel="noopener">📘 Player Guide</a>
+      <a href="https://t.me/yumlieq" target="_blank" rel="noopener">💬 @yumlieq</a>
     </div>
   </div>
 
   <script>
+    const I18N = {
+      en: {
+        dir: 'ltr',
+        badge: '🔮 Mystery Seal · Provably Fair SHA-256',
+        title: 'Yumlis Fair-Play Roll Verifier',
+        sub: 'Verify any Forest Chest, Egg Hatch, or Wheel roll right in your browser (100% client-side Web Crypto API).',
+        lServer: 'Revealed Server Seed',
+        lReq: 'Your Action / Request Seed',
+        lHash: 'Pre-Committed SHA-256 Seal Hash (Optional)',
+        phHash: 'Optional: paste pre-roll SHA-256 commitHash...',
+        btn: '🔮 Verify Mystery Seal',
+      },
+      ru: {
+        dir: 'ltr',
+        badge: '🔮 Печать Тайны · Доказуемо честный SHA-256',
+        title: 'Проверка честности бросков Yumlis',
+        sub: 'Проверьте любое открытие Лесного Ларца, вылупление Ямлика или вращение Колеса прямо в браузере.',
+        lServer: 'Раскрытый сид сервера (Server Seed)',
+        lReq: 'Сид вашего действия (Request Seed)',
+        lHash: 'Предварительный отпечаток SHA-256 (по желанию)',
+        phHash: 'Необязательно: вставьте SHA-256 хеш Печати Тайны для сверки...',
+        btn: '🔮 Проверить Печать Тайны',
+      },
+      fa: {
+        dir: 'rtl',
+        badge: '🔮 مُهر راز · قرعه‌کشی شفاف SHA-256',
+        title: 'راستی‌آزمایی قرعه‌کشی منصفانه Yumlis',
+        sub: 'هر صندوقچه جنگلی، تولد یاملی یا چرخش گردونه را مستقیم داخل مرورگر خودتان بررسی کنید.',
+        lServer: 'بذر آشکارشده سرور (Server Seed)',
+        lReq: 'بذر درخواست شما (Request Seed)',
+        lHash: 'هش پیش‌ثبت‌شده SHA-256 (اختیاری)',
+        phHash: 'اختیاری: هش SHA-256 مُهر راز را برای تطبیق وارد کنید...',
+        btn: '🔮 بررسی مُهر راز',
+      },
+    };
+
     const enc = new TextEncoder();
     async function sha256Bytes(str) {
       const buf = await crypto.subtle.digest('SHA-256', enc.encode(str));
@@ -171,23 +255,50 @@
         return;
       }
       const commitHex = toHex(await sha256Bytes(serverSeed));
-      const lines = [
-        `SHA-256(serverSeed): ${commitHex}`,
-      ];
+      const lines = [`SHA-256(serverSeed): ${commitHex}`];
       if (expected) {
         lines.push(commitHex === expected
-          ? 'Seal Status        : ✅ VERIFIED — Pre-committed seal matches revealed seed!'
+          ? 'Seal Status        : ✅ VERIFIED — Exact SHA-256 match!'
           : 'Seal Status        : ❌ MISMATCH — Check pasted values.');
       }
-      lines.push('', 'Unbiased Stream Preview (0% modulo bias, [0..999] permille):');
+      lines.push('', 'Unbiased Stream (0% modulo bias, [0..999] permille):');
       const counterRef = { n: 0 };
       const mat = `${serverSeed}:${requestSeed}`;
       for (let i = 0; i < 5; i++) {
         const p = await nextBounded(mat, counterRef, 1000);
-        lines.push(`  Step #${i} -> permille: ${String(p).padStart(3, '0')}`);
+        lines.push(`  Step #${i} -> permille: ${String(p).padStart(3, '0')} (${(p / 10).toFixed(1)}%)`);
       }
       out.textContent = lines.join('\n');
     }
+
+    function setLang(code) {
+      const t = I18N[code] || I18N.en;
+      document.documentElement.lang = code;
+      document.documentElement.dir = t.dir;
+      document.getElementById('tBadge').textContent = t.badge;
+      document.getElementById('tTitle').textContent = t.title;
+      document.getElementById('tSub').textContent = t.sub;
+      document.getElementById('lServer').textContent = t.lServer;
+      document.getElementById('lReq').textContent = t.lReq;
+      document.getElementById('lHash').textContent = t.lHash;
+      document.getElementById('expectedHash').placeholder = t.phHash;
+      document.getElementById('verifyBtn').textContent = t.btn;
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.lang === code);
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+    });
+    document.querySelectorAll('.preset-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.getElementById('serverSeed').value = chip.dataset.s;
+        document.getElementById('requestSeed').value = chip.dataset.r;
+        document.getElementById('expectedHash').value = '';
+        runVerify();
+      });
+    });
     document.getElementById('verifyBtn').addEventListener('click', runVerify);
     runVerify();
   </script>
