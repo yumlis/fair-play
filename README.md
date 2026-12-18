@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yumlis/fair-play/main/assets/logo-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/yumlis/fair-play/main/assets/logo-light.png">
-  <img alt="Yumlis Fair-Play" src="https://raw.githubusercontent.com/yumlis/fair-play/main/assets/logo-light.png" width="320">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.png">
+  <img alt="Yumlis Fair-Play" src="assets/logo-light.png" width="320">
 </picture>
 
 # 🔮 Yumlis — Fair-Play Verifier & Official Registry
